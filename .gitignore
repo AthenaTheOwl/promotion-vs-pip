@@ -9,3 +9,5 @@ playtest-archive/scratch/
 __pycache__/
 *.pyc
 .venv/
+.gstack/
+print.html
