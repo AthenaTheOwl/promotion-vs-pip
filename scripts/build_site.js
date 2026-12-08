@@ -5,6 +5,7 @@ import { dirname, resolve, join } from "node:path";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { loadAllCards, summarize, CardError } from "./lib/loader.js";
 import { renderAll } from "./render_cards.js";
+import MarkdownIt from "markdown-it";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(here, "..");
@@ -52,7 +53,7 @@ a { color: #1f5fa6; }
     "<h1>promotion vs pip</h1>",
     '<p class="tag">a brechtian corporate-satire deckbuilder — 36-card print-and-play prototype</p>',
     "<p>you climb the promotion track while accruing pip red flags. every promotion-track win quietly increases your pip exposure, and the audience (other players, or a live audience at the table) can vote rule changes that flip incentives mid-round.</p>",
-    "<p>the artifact is a printable card deck plus a one-page rules sheet. no app, no engine, no companion software. the whole thing fits in a paper sleeve.</p>",
+    "<p>the artifact is a printable card deck plus the table rules. no app, no engine, no companion software. the whole thing fits in a paper sleeve.</p>",
     "<ul class=\"mix\">",
     `<li class="m-meeting">${counts.meeting} meeting</li>`,
     `<li class="m-proposal">${counts.proposal} proposal</li>`,
@@ -60,6 +61,7 @@ a { color: #1f5fa6; }
     `<li class="m-exposure">${counts.exposure} exposure</li>`,
     "</ul>",
     '<a class="cta" href="./deck.html">view the printable deck &rarr;</a>',
+    '<p><a href="./rules.html">Read or print the table rules</a></p>',
     "<h2>how to play</h2>",
     "<ul class=\"plain\">",
     "<li>print the deck on cardstock, 9 cards per page, cut along the 2.5in x 3.5in borders.</li>",
@@ -85,12 +87,21 @@ function main() {
 
     const deckHtml = renderAll(cards, template, css);
     writeFileSync(join(outDir, "deck.html"), deckHtml, "utf8");
+    const rulebook = readFileSync(join(repoRoot, "rules", "v0.md"), "utf8");
+    const rulesHtml = new MarkdownIt().render(rulebook);
+    writeFileSync(join(outDir, "rules.html"), [
+      '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
+      '<title>Promotion vs PIP | Table rules</title>',
+      '<style>body{max-width:46rem;margin:2rem auto;padding:0 1rem;font:1rem/1.55 system-ui,sans-serif}table{border-collapse:collapse}td,th{padding:.4rem .8rem;border:1px solid #999;text-align:left}@media print{nav{display:none}h2{break-after:avoid}tr{break-inside:avoid}}</style>',
+      '<nav><a href="./index.html">Promotion vs PIP</a> · <a href="./deck.html">Printable deck</a></nav>',
+      `<main>${rulesHtml}</main></html>`,
+    ].join("\n"), "utf8");
 
     const counts = summarize(cards);
     writeFileSync(join(outDir, "index.html"), landingPage(counts), "utf8");
 
     console.log(
-      `built site to ${outDir} (index.html + deck.html, ${cards.length} cards: ` +
+      `built site to ${outDir} (index.html + deck.html + rules.html, ${cards.length} cards: ` +
         `M:${counts.meeting} P:${counts.proposal} L:${counts.policy} E:${counts.exposure})`
     );
   } catch (err) {

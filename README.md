@@ -8,12 +8,12 @@ A 36-card print-and-play deck of corporate satire with mechanical teeth. Six Mee
 
 It's Brechtian on purpose. Cards carry an alienation instruction — say "synergies" exactly once and apologize for it, mime cradling a fragile object whenever you say "customer" — so the table is always half-performing the meeting it's mocking. And the audience votes can flip incentives mid-round, so the strategy you committed to on turn one can be the thing that sinks you by turn four.
 
-The printed game needs no app, no engine, no companion software (`engine/` and `sim/` are a design-time balance sim, not part of play). The whole game fits in a paper sleeve and runs in about 30 minutes.
+The printed game needs no app, no engine, no companion software (`engine/` and `sim/` are a design-time balance sim, not part of play). The whole game fits in a paper sleeve and allows about an hour for a first session.
 
 ## Try it
 
 ```bash
-npm install                 # ajv + js-yaml only
+npm install                 # install the card validator and rules renderer
 npm run validate
 ```
 
@@ -26,7 +26,7 @@ valid: 36 cards (M:6 P:18 L:6 E:6)
 ## How to run
 
 ```bash
-npm install                 # ajv + js-yaml only
+npm install                 # install the card validator and rules renderer
 
 # Validate every card YAML against the schema
 npm run validate
