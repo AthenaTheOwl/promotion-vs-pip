@@ -12,7 +12,7 @@ The printed game needs no app, no engine, no companion software (`engine/` and `
 
 ## Try it
 
-For a first game, print the 36-card deck on four Letter pages at actual size. Add one [table sheet](rules/table-sheet.md) for the whole group. Rehearse Quarterly Moonshot before shuffling, erase the practice score, then deal the hand for your table size. The built site's **Print the one-page table sheet** link opens the scorepad.
+[Download the first-game packet (five-page PDF)](docs/first-game.pdf). Print page 1 on plain paper for the table and pages 2–5 on Letter cardstock at actual size. Cut the 36 cards. Rehearse Quarterly Moonshot before shuffling, erase the practice score, then deal the hand for your table size. [Full rules](rules/v0.md) · [Table sheet](rules/table-sheet.md)
 
 ```bash
 npm install                 # install the card validator and rules renderer
