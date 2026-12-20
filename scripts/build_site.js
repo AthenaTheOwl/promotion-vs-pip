@@ -61,6 +61,7 @@ a { color: #1f5fa6; }
     `<li class="m-exposure">${counts.exposure} exposure</li>`,
     "</ul>",
     '<a class="cta" href="./deck.html">view the printable deck &rarr;</a>',
+    '<p><a href="./table-sheet.html">Print the one-page table sheet</a> for the opening deal, a practice pitch, and six rounds of scoring.</p>',
     '<p><a href="./rules.html">Read or print the table rules</a></p>',
     "<h2>how to play</h2>",
     "<ul class=\"plain\">",
@@ -87,21 +88,26 @@ function main() {
 
     const deckHtml = renderAll(cards, template, css);
     writeFileSync(join(outDir, "deck.html"), deckHtml, "utf8");
-    const rulebook = readFileSync(join(repoRoot, "rules", "v0.md"), "utf8");
-    const rulesHtml = new MarkdownIt().render(rulebook);
-    writeFileSync(join(outDir, "rules.html"), [
+    const markdown = new MarkdownIt();
+    for (const [source, output, title] of [
+      ["v0.md", "rules.html", "Table rules"],
+      ["table-sheet.md", "table-sheet.html", "Table sheet"],
+    ]) {
+      const content = markdown.render(readFileSync(join(repoRoot, "rules", source), "utf8"));
+      writeFileSync(join(outDir, output), [
       '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
-      '<title>Promotion vs PIP | Table rules</title>',
-      '<style>body{max-width:46rem;margin:2rem auto;padding:0 1rem;font:1rem/1.55 system-ui,sans-serif}table{border-collapse:collapse}td,th{padding:.4rem .8rem;border:1px solid #999;text-align:left}@media print{nav{display:none}h2{break-after:avoid}tr{break-inside:avoid}}</style>',
-      '<nav><a href="./index.html">Promotion vs PIP</a> · <a href="./deck.html">Printable deck</a></nav>',
-      `<main>${rulesHtml}</main></html>`,
-    ].join("\n"), "utf8");
+        `<title>Promotion vs PIP | ${title}</title>`,
+        '<style>body{max-width:46rem;margin:2rem auto;padding:0 1rem;font:1rem/1.5 system-ui,sans-serif}table{width:100%;border-collapse:collapse}td,th{padding:.4rem;border:1px solid #777;text-align:left}.sheet td{height:1.65rem}.sheet th:first-child{width:22%}@media print{nav{display:none}h2{break-after:avoid}tr{break-inside:avoid}.sheet{margin:0;max-width:none;padding:0;font:10pt/1.25 system-ui,sans-serif}.sheet h1{font-size:18pt}.sheet h2{font-size:12pt;margin:10pt 0 2pt}.sheet p,.sheet ol{margin:4pt 0}.sheet td{height:20pt}}</style>',
+        `<body class="${source === "table-sheet.md" ? "sheet" : "rules"}"><nav><a href="./index.html">Promotion vs PIP</a> · <a href="./deck.html">Printable deck</a> · <a href="./rules.html">Rules</a> · <a href="./table-sheet.html">Table sheet</a></nav>`,
+        `<main>${content}</main></body></html>`,
+      ].join("\n"), "utf8");
+    }
 
     const counts = summarize(cards);
     writeFileSync(join(outDir, "index.html"), landingPage(counts), "utf8");
 
     console.log(
-      `built site to ${outDir} (index.html + deck.html + rules.html, ${cards.length} cards: ` +
+      `built site to ${outDir} (landing, deck, rules and table sheet, ${cards.length} cards: ` +
         `M:${counts.meeting} P:${counts.proposal} L:${counts.policy} E:${counts.exposure})`
     );
   } catch (err) {
