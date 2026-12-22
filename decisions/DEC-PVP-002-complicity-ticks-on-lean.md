@@ -1,4 +1,4 @@
-# DEC-PVP-002 — Complicity ticks on the lean, not the win
+# DEC-PVP-002: Complicity ticks on the lean, not the win
 
 **Date:** 2026-06-21
 **Status:** accepted (sim-validated, pre-playtest)
@@ -20,7 +20,7 @@ Two rules, 4-player table (mono-vision / mask-switcher / adaptive / greedy):
 
 | rule | mono win% | mono exposes/game | switcher win% | forced-by-luck |
 |---|---|---|---|---|
-| ticks on WIN (draft) | 14.9% | 0.01 | 13.3% | n/a — never fires |
+| ticks on WIN (draft) | 14.9% | 0.01 | 13.3% | n/a (never fires) |
 | ticks on LEAN | 1.6% | 1.00 | 26.5% | ~0.003/game |
 
 - **Ticking on win makes the mechanic inert.** Dominance wins are rare (37% of
@@ -41,7 +41,7 @@ contest still awards a separate +2 to the quarter winner.
 
 ## Open follow-up
 
-Mono-vision at 1.6% is near-unplayable — the post-exposure penalty may be too
+Mono-vision at 1.6% is near-unplayable: the post-exposure penalty may be too
 harsh. Over-leaning should be sub-optimal, not suicidal. Sweep the exposed-suit
 penalty (try −1 applause with no red flag, or red flag only) and pick the value
 where the naive one-suit line lands around 8-10% rather than ~2%. The sim is the

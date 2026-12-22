@@ -1,4 +1,4 @@
-# Requirements — 0002-design (v0.1 paper prototype)
+# Requirements: 0002-design (v0.1 paper prototype)
 
 Brand prefix: `PVP`. v0.1 narrows the foundation's 36-card ambition into the smallest playable artifact: 36 cards in YAML, rendered to one printable HTML page, with v0 rules sized for one 60-minute session at a table of 3–5 players.
 

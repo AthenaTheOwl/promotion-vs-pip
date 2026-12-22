@@ -1,4 +1,4 @@
-# AGENTS.md — promotion-vs-pip
+# AGENTS.md: promotion-vs-pip
 
 Operating contract for AI agents working on this card game.
 

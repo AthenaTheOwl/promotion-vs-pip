@@ -1,4 +1,4 @@
-# Spec 0001 — Design
+# Spec 0001: Design
 
 ## Shape
 
@@ -50,11 +50,11 @@ and positive `pip_delta`; Policies have effect-only payloads.
 
 Three triggers, three effects, all listed in `rules/v0.md`:
 
-1. `MAJORITY_GROAN` — when the active player plays a Proposal with
+1. `MAJORITY_GROAN`: when the active player plays a Proposal with
    `pip_delta >= 2`. Effect: the player draws -1.
-2. `MAJORITY_LAUGH` — when an Exposure is revealed. Effect: the
+2. `MAJORITY_LAUGH`: when an Exposure is revealed. Effect: the
    exposed player keeps the exposure but gains 1 promotion token.
-3. `SPLIT_VOTE` — once per round, any spectator may call a Split Vote
+3. `SPLIT_VOTE`: once per round, any spectator may call a Split Vote
    on a Policy. Effect: the Policy's text is read out loud by the
    spectator and applied immediately.
 
