@@ -1,4 +1,4 @@
-# Acceptance — 0002-design
+# Acceptance: 0002-design
 
 Run on a clean clone (node 20+):
 

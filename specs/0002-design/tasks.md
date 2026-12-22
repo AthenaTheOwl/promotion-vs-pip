@@ -1,6 +1,6 @@
-# Tasks — 0002-design
+# Tasks: 0002-design
 
-PR 1 — schema + 36 cards + validator (commitable alone)
+PR 1: schema + 36 cards + validator (commitable alone)
 - [x] specs/0002-design/{requirements, design, tasks, acceptance}.md
 - [ ] schema/cards.schema.json
 - [ ] cards/meetings.yaml (6 cards)
@@ -12,7 +12,7 @@ PR 1 — schema + 36 cards + validator (commitable alone)
 - [ ] package.json
 - [ ] DEC-PVP-001-card-counts.md
 
-PR 2 — render + tests + rules + playtest template
+PR 2: render + tests + rules + playtest template
 - [ ] templates/card.html
 - [ ] styles/cards.css
 - [ ] scripts/render_cards.js

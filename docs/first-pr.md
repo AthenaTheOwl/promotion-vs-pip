@@ -12,22 +12,22 @@ green against 8 hand-authored cards.
 
 ## Files added
 
-- `cards/meetings.yaml` — 2 cards. IDs `M-001`, `M-002`. Both
+- `cards/meetings.yaml`: 2 cards. IDs `M-001`, `M-002`. Both
   `kind: meeting`. At least one card uses `effect` that references
   another deck.
-- `cards/proposals.yaml` — 2 cards. IDs `P-001`, `P-002`. Both
+- `cards/proposals.yaml`: 2 cards. IDs `P-001`, `P-002`. Both
   `kind: proposal`. At least one with `pip_delta > 0` so the
   validator can be tested.
-- `cards/policies.yaml` — 2 cards. IDs `POL-001`, `POL-002`. Both
+- `cards/policies.yaml`: 2 cards. IDs `POL-001`, `POL-002`. Both
   `kind: policy`. One of them is reserved for a later
   `MAJORITY_GROAN` reference.
-- `cards/exposures.yaml` — 2 cards. IDs `E-001`, `E-002`. Both
+- `cards/exposures.yaml`: 2 cards. IDs `E-001`, `E-002`. Both
   `kind: exposure`. Both have `promotion_delta < 0` and
   `pip_delta > 0`.
-- `scripts/validate_cards.py` — R-PVP-007 with the relaxed count
+- `scripts/validate_cards.py`: R-PVP-007 with the relaxed count
   rule (`>= 1` per kind, not exact). Enforces required fields,
   delta ranges, duplicate ids, flavor length cap.
-- `playtest-archive/_template.md` — R-PVP-009. Sections: date,
+- `playtest-archive/_template.md`: R-PVP-009. Sections: date,
   players, deck-version, what-happened, what-broke,
   proposed-fixes.
 - A short `cards/README.md` describing the YAML row shape.

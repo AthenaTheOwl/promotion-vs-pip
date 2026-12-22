@@ -1,19 +1,19 @@
-# Spec 0001 — Tasks
+# Spec 0001: Tasks
 
 Ordered for the first 2-3 PRs.
 
-## PR 1 — card schema + validator + 4 sample cards per kind
+## PR 1: card schema + validator + 4 sample cards per kind
 
 - [ ] Write `cards/meetings.yaml` with 2 sample cards.
 - [ ] Write `cards/proposals.yaml` with 2 sample cards.
 - [ ] Write `cards/policies.yaml` with 2 sample cards.
 - [ ] Write `cards/exposures.yaml` with 2 sample cards.
-- [ ] Write `scripts/validate_cards.py` (R-PVP-007) — count check is
+- [ ] Write `scripts/validate_cards.py` (R-PVP-007): count check is
       relaxed to "more than 0" in this PR; full count enforced in
       PR 2 once the deck is complete.
 - [ ] Write `playtest-archive/_template.md` (R-PVP-009).
 
-## PR 2 — full 36-card draft + render pipeline
+## PR 2: full 36-card draft + render pipeline
 
 - [ ] Expand to the full 6 / 18 / 6 / 6 split (R-PVP-003).
 - [ ] Write `templates/card.html` + `templates/sheet.html`.
@@ -24,7 +24,7 @@ Ordered for the first 2-3 PRs.
 - [ ] Cross-reference audience-vote triggers from Policy cards by
       id; validator checks the link.
 
-## PR 3 — voice lint, spec check, real-name guard, first playtest
+## PR 3: voice lint, spec check, real-name guard, first playtest
 
 - [ ] Copy `scripts/voice_lint.py` from portfolio + extend banlist
       (R-PVP-008).
